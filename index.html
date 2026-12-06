@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LKPD 1 · Konsep Tabung</title>
+<style>
+:root{--bg:#f6f3fb;--card:#fff;--ink:#241b3a;--mut:#6b6480;--pri:#6b4fa3;--pri2:#e5dfec;--ok:#1f8a4c;--bad:#c0392b;--bd:#d9d2e8;--acc:#e8a317;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17131f;--card:#221c2e;--ink:#eee9f7;--mut:#a79fba;--pri:#a98be0;--pri2:#33294a;--bd:#3d3355;--ok:#4cc582;--bad:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17131f;--card:#221c2e;--ink:#eee9f7;--mut:#a79fba;--pri:#a98be0;--pri2:#33294a;--bd:#3d3355;--ok:#4cc582;--bad:#ff7a6b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.w{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#6b4fa3,#3f6fb5);color:#fff;border-radius:18px;padding:22px;margin-bottom:14px}
+header h1{margin:0 0 4px;font-size:1.5rem}header p{margin:0;opacity:.9;font-size:.95rem}
+.id{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tabs{display:flex;gap:8px;margin:14px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0}
+.tabs button{flex:1;padding:12px;border:2px solid var(--pri);background:var(--card);color:var(--pri);font:700 .95rem Georgia,serif;border-radius:12px;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff}
+.bar{height:8px;background:var(--pri2);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a317,#1f8a4c);transition:width .3s}
+.pl{font-size:.85rem;color:var(--mut);margin:4px 0 12px}
+section.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(60,40,100,.06)}
+h2{font-size:1.15rem;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h2 b{background:var(--pri);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;flex:none}
+.note{background:var(--pri2);border-left:4px solid var(--pri);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:.95rem}
+.warn{border-left-color:var(--acc)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--bd);border-radius:8px;padding:7px 9px;max-width:100%}
+input[type=number],input[type=text]{width:110px}textarea{width:100%;min-height:70px}
+input.w2,.id input{width:100%}
+input.ok,select.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+input.bad,select.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+input[type=range]{width:100%;padding:0;accent-color:var(--pri)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.93rem}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:middle}th{background:var(--pri2)}
+.sc{overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.g2,.id{grid-template-columns:1fr}}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--pri2);border-radius:10px;padding:8px 10px;font-size:.85rem;color:var(--mut)}.out strong{display:block;color:var(--ink);font-size:1.05rem}
+svg{width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--bd)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:700 .9rem Georgia,serif;cursor:pointer}.btn.s{background:var(--pri2);color:var(--pri)}
+.fb{font-size:.9rem;margin-top:6px;min-height:1.3em}.good{color:var(--ok)}.no{color:var(--bad)}
+.bars div.r{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.bars span.l{width:120px;flex:none}.bars i{height:22px;border-radius:6px;display:block;min-width:2px;transition:width .3s}
+label.ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0}label.ck input{margin-top:5px}
+.hid{display:none}
+@media print{.tabs,.btn,input[type=range]{display:none}body{background:#fff}section.card{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="w">
+<header><h1>LKPD 1 · Konsep Tabung</h1><p>Pertemuan 1. Pahami unsur, jaring-jaring, luas permukaan, dan volume tabung. Isi langsung di layar, jawabanmu otomatis diperiksa, lalu kirim ke guru di bagian bawah.</p>
+<div class="id"><input id="kel" placeholder="Nama kelompok"><input id="ang" placeholder="Nama lengkap kamu"></div></header>
+<div class="bar"><i id="pb"></i></div><div class="pl" id="pt"></div>
+
+<!-- ============ LKPD 1 ============ -->
+<main id="p1">
+<section class="card"><h2><b>★</b>Masalah dan Tujuan</h2>
+<p>Sebuah pabrik biskuit akan membuat kaleng berbentuk tabung dengan <strong>jari-jari alas 7 cm</strong> dan <strong>tinggi 10 cm</strong>. Berapa luas bahan untuk satu kaleng (tanpa sambungan) dan berapa liter biskuit yang dapat dimuat?</p>
+<div class="note"><strong>Tujuan:</strong> mengenali unsur tabung, membuat jaring-jaring, menemukan rumus luas permukaan dan volume, lalu menyelesaikan masalah kaleng.</div>
+<p>Yang diketahui: <input type="text" id="a1" class="w2" placeholder="tuliskan di sini"></p><p>Yang ditanyakan: <input type="text" id="a2" class="w2" placeholder="tuliskan di sini"></p></section>
+
+<section class="card"><h2><b>A</b>Unsur-unsur Tabung</h2>
+<p>Amati kaleng, gelas, atau botol dari gurumu. Pasangkan bagian dengan namanya.</p>
+<div class="sc"><table><tr><th>Ciri bagian</th><th>Nama unsur</th></tr>
+<tr><td>Dua lingkaran sama besar di atas dan bawah</td><td><select data-a="alas dan tutup"><option>pilih</option><option>alas dan tutup</option><option>selimut</option><option>jari-jari</option><option>tinggi</option></select></td></tr>
+<tr><td>Jarak dari pusat ke tepi lingkaran alas</td><td><select data-a="jari-jari"><option>pilih</option><option>alas dan tutup</option><option>selimut</option><option>jari-jari</option><option>tinggi</option></select></td></tr>
+<tr><td>Jarak antara alas dan tutup</td><td><select data-a="tinggi"><option>pilih</option><option>alas dan tutup</option><option>selimut</option><option>jari-jari</option><option>tinggi</option></select></td></tr>
+<tr><td>Bidang lengkung yang menghubungkan alas dan tutup</td><td><select data-a="selimut"><option>pilih</option><option>alas dan tutup</option><option>selimut</option><option>jari-jari</option><option>tinggi</option></select></td></tr></table></div>
+<p>Ukurlah satu benda tabung: r = <input type="number" id="m1" step="any"> cm, t = <input type="number" id="m2" step="any"> cm. Diameter (d = 2r) = <strong id="md">–</strong> cm.</p></section>
+
+<section class="card"><h2><b>B</b>Jaring-jaring Tabung</h2>
+<p>Bungkus selimut benda tabung dengan kertas, gunting, lalu buka. Lengkapi setelah kamu mengamati jaring-jaring pada bagian C.</p>
+<p>Jaring-jaring terdiri atas <input type="text" data-a="1|satu" style="width:60px"> persegi panjang dan <input type="text" data-a="2|dua" style="width:60px"> lingkaran.</p>
+<p>Panjang persegi panjang sama dengan <input type="text" data-a="keliling alas|2πr|2 pi r|2 x pi x r" class="w2" style="width:200px"></p>
+<p>Lebar persegi panjang sama dengan <input type="text" data-a="tinggi|tinggi tabung|t" style="width:200px"></p></section>
+
+<section class="card"><h2><b>C</b>Eksplorasi 3D (Geser dan Amati)</h2>
+<div class="note warn">Buka juga <strong>3D Geometri AstraAI</strong> di perangkat kelompok: tampilkan tabung, masukkan r dan t yang sama, lalu cocokkan angkanya dengan layar ini.</div>
+<div class="g2"><div><svg id="cyl" viewBox="0 0 300 230"></svg></div><div><svg id="net" viewBox="0 0 300 230"></svg></div></div>
+<div class="g2"><div>r = <strong id="rv1"></strong> cm<input type="range" id="r1" min="1" max="21" value="7"></div><div>t = <strong id="tv1"></strong> cm<input type="range" id="t1r" min="1" max="40" value="10"></div></div>
+<p>Nilai π: <select id="pi1"><option value="22/7">22/7</option><option value="3.14">3,14</option></select></p>
+<div class="out" id="o1"></div>
+<button class="btn" id="lg">Catat ke tabel pengamatan</button>
+<div class="sc"><table id="log"><thead><tr><th>r</th><th>t</th><th>Keliling alas</th><th>Luas permukaan</th><th>Volume</th></tr></thead><tbody></tbody></table></div>
+<p>Jika t dijadikan 2 kali (r tetap), volume menjadi <select data-a="2 kali"><option>pilih</option><option>tetap</option><option>2 kali</option><option>4 kali</option></select></p>
+<p>Jika r dijadikan 2 kali (t tetap), volume menjadi <select data-a="4 kali"><option>pilih</option><option>tetap</option><option>2 kali</option><option>4 kali</option></select></p>
+<p>Alasan: <input type="text" id="al1" class="w2" placeholder="mengapa r berpengaruh lebih besar?"></p></section>
+
+<section class="card"><h2><b>D</b>Menemukan Rumus</h2>
+<p>Luas alas = <input type="text" data-a="πr²|pi r2|pi r^2|π x r x r|πr2|3,14 x r x r" style="width:130px"></p>
+<p>Luas selimut = keliling alas × tinggi = <input type="text" data-a="2πrt|2 pi r t|2 x π x r x t|2πr x t" style="width:130px"></p>
+<p>Luas permukaan = 2 × luas alas + luas selimut = <input type="text" data-a="2πr(r+t)|2πr²+2πrt|2πr2+2πrt|2πr(r + t)|2πr² + 2πrt" style="width:190px"></p>
+<p>Volume = luas alas × tinggi = <input type="text" data-a="πr²t|pi r2 t|πr2t|pi r^2 t" style="width:130px"></p>
+<p>1.000 cm³ = <input type="number" data-a="1" style="width:70px"> liter</p></section>
+
+<section class="card"><h2><b>E</b>Menyelesaikan Masalah Kaleng (π = 22/7)</h2>
+<div class="sc"><table><tr><th>Yang dihitung</th><th>Jawabanmu</th></tr>
+<tr><td>Keliling alas (cm)</td><td><input type="number" data-a="44" step="any"></td></tr>
+<tr><td>Luas alas (cm²)</td><td><input type="number" data-a="154" step="any"></td></tr>
+<tr><td>Luas selimut (cm²)</td><td><input type="number" data-a="440" step="any"></td></tr>
+<tr><td>Luas permukaan (cm²)</td><td><input type="number" data-a="748" step="any"></td></tr>
+<tr><td>Volume (cm³)</td><td><input type="number" data-a="1540" step="any"></td></tr>
+<tr><td>Kapasitas (liter)</td><td><input type="number" data-a="1.54" step="any"></td></tr></table></div>
+<p>Kesimpulan jawaban masalah:</p><textarea id="k1"></textarea></section>
+
+<section class="card"><h2><b>F</b>Refleksi</h2>
+<p>Mengapa kaleng, gelas, dan botol umumnya berbentuk tabung? Jelaskan dengan unsur-unsur tabung.</p><textarea id="rf1"></textarea>
+<p>Bagian yang belum kamu pahami:</p><textarea id="rf1b"></textarea></section>
+</main>
+
+<!-- ============ LKPD 2 ============ -->
+<section class="card"><h2><b>✉</b>Kirim ke Guru</h2>
+<p>Pastikan nama kamu di bagian atas sudah terisi. Kamu boleh mengirim ulang; kiriman terakhir yang dinilai guru.</p>
+<button class="btn" id="send">Kirim jawaban ke guru</button><div class="fb" id="sst"></div></section>
+<section class="card hid" id="guru"><h2><b>👩‍🏫</b>Panel Guru: Jawaban Masuk</h2>
+<p><strong id="gc">0 pengumpulan</strong>. Panel ini hanya tampil untuk pemilik/editor halaman.</p>
+<div class="sc"><table id="gt"><thead><tr><th>Nama</th><th>Kelompok</th><th>Terisi</th><th>Benar otomatis</th><th>Waktu kirim</th><th></th></tr></thead><tbody></tbody></table></div>
+<div id="gd"></div></section>
+<p class="pl" style="text-align:center">Pastikan koneksi internet aktif saat mengirim jawaban. Kamu juga dapat mencetak halaman ini melalui menu cetak browser.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={};try{S=JSON.parse(localStorage.getItem('lkpd')||'{}')}catch(e){}
+const save=()=>{$$('[id]').forEach(e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))S[e.id]=(e.type=='checkbox'||e.type=='radio')?e.checked:e.value});try{localStorage.setItem('lkpd',JSON.stringify(S))}catch(e){}};
+const num=v=>parseFloat(String(v).replace(',','.'));
+const f=(x,d=2)=>isFinite(x)?(+x.toFixed(d)).toLocaleString('id-ID'):'–';
+const PI=id=>{const v=$(id).value;return v=='3.14'?3.14:22/7};
+function calc(r,t,p){const K=2*p*r,La=p*r*r,Ls=K*t;return{d:2*r,K,La,Ls,Lp:2*La+Ls,V:La*t,L:La*t/1000}}
+const norm=s=>s.toLowerCase().replace(/\s+/g,'').replace(/\^2/g,'²').replace(/[*×]/g,'x').replace(',','.');
+function check(e){const A=e.dataset.a.split('|');const v=e.value.trim();let ok=false;if(!v||v=='pilih'){e.classList.remove('ok','bad');return}
+ if(e.type=='number'||(!isNaN(num(v))&&!isNaN(num(A[0])))){const x=num(v);ok=A.some(a=>{const y=num(a);return Math.abs(x-y)<=Math.abs(y)*0.012+1e-9})}
+ else ok=A.some(a=>norm(a)==norm(v));e.classList.toggle('ok',ok);e.classList.toggle('bad',!ok)}
+function prog(){const tab='#p1';let tot=0,d=0;
+ $$(tab+' [data-a]').forEach(e=>{tot++;if(e.classList.contains('ok'))d++});
+ $$(tab+' textarea,'+tab+' input[type=text]:not([data-a]),'+tab+' input[type=number]:not([data-a])').forEach(e=>{tot++;if(e.value.trim())d++});
+ $$(tab+' input[type=checkbox]').forEach(e=>{tot++;if(e.checked)d++});
+ const p=tot?Math.round(d/tot*100):0;$('#pb').style.width=p+'%';$('#pt').textContent='Kemajuan lembar ini: '+p+'% ('+d+' dari '+tot+' isian)'}
+/* SVG */
+function cylSvg(el,r,t){const k=Math.min(130/(2*r),150/(t+.6*r)),rx=r*k,ry=rx*.3,h=t*k,cx=150,top=(230-h-2*ry)/2+ry;
+ el.innerHTML=`<path d="M${cx-rx} ${top}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}" fill="#8e74c8" opacity=".85"/><ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="#c9b8ee" stroke="#6b4fa3"/><ellipse cx="${cx}" cy="${top+h}" rx="${rx}" ry="${ry}" fill="none" stroke="#6b4fa3" stroke-dasharray="3 3" opacity=".0"/><line x1="${cx}" y1="${top}" x2="${cx+rx}" y2="${top}" stroke="#e8a317" stroke-width="2"/><text x="${cx+rx/2}" y="${top-4}" font-size="12" fill="#e8a317" text-anchor="middle">r</text><line x1="${cx+rx+10}" y1="${top}" x2="${cx+rx+10}" y2="${top+h}" stroke="#1f8a4c" stroke-width="2"/><text x="${cx+rx+16}" y="${top+h/2}" font-size="12" fill="#1f8a4c">t</text>`}
+function netSvg(el,r,t,p,sam=0){const L=2*p*r+sam,w=Math.max(L,2*r),hh=t+4*r,k=Math.min(260/w,200/hh),cx=150,y0=(230-hh*k)/2,R=r*k;
+ el.innerHTML=`<circle cx="${cx}" cy="${y0+R}" r="${R}" fill="#c9b8ee" stroke="#6b4fa3"/><rect x="${cx-L*k/2}" y="${y0+2*R}" width="${L*k}" height="${t*k}" fill="#8e74c8" opacity=".85" stroke="#6b4fa3"/><circle cx="${cx}" cy="${y0+2*R+t*k+R}" r="${R}" fill="#c9b8ee" stroke="#6b4fa3"/><text x="${cx}" y="${y0+2*R+t*k/2+4}" font-size="12" fill="#fff" text-anchor="middle">${f(L,1)} × ${f(t,1)} cm</text>`}
+/* LKPD 1 */
+function upd1(){const r=+$('#r1').value,t=+$('#t1r').value,p=PI('#pi1'),c=calc(r,t,p);$('#rv1').textContent=r;$('#tv1').textContent=t;cylSvg($('#cyl'),r,t);netSvg($('#net'),r,t,p);
+ $('#o1').innerHTML=[['Keliling alas',f(c.K)+' cm'],['Luas alas',f(c.La)+' cm²'],['Luas selimut',f(c.Ls)+' cm²'],['Luas permukaan',f(c.Lp)+' cm²'],['Volume',f(c.V)+' cm³'],['Kapasitas',f(c.L,3)+' liter']].map(a=>`<div>${a[0]}<strong>${a[1]}</strong></div>`).join('')}
+$('#lg').onclick=()=>{const r=+$('#r1').value,t=+$('#t1r').value,c=calc(r,t,PI('#pi1')),tb=$('#log tbody');if(tb.rows.length>=8)tb.deleteRow(0);tb.insertRow().innerHTML=`<td>${r}</td><td>${t}</td><td>${f(c.K)}</td><td>${f(c.Lp)}</td><td>${f(c.V)}</td>`;S.log=tb.innerHTML;save()};
+/* tab */
+$$('main input:not([id]),main select:not([id]),main textarea:not([id])').forEach((e,i)=>e.id='x'+i);
+/* restore */
+$$('[id]').forEach(e=>{if(e.id in S&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)){if(e.type=='checkbox'||e.type=='radio')e.checked=S[e.id];else e.value=S[e.id]}});
+if(S.log&&$('#log'))$('#log tbody').innerHTML=S.log;
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset&&x.dataset.a)check(x);if(['r1','t1r','pi1'].includes(x.id))upd1();if(['r2','t2r','pi2','sam','uji','ast'].includes(x.id))upd2();if(x.id=='tn')tn();if(x.classList.contains('bc'))bt();if(x.classList.contains('cc'))cf();if(x.id=='m1'||x.id=='m2')$('#md').textContent=isFinite(num($('#m1').value))?f(2*num($('#m1').value)):'–';save();prog()});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.a)check(e.target);save();prog()});
+$$('[data-a]').forEach(check);upd1();$('#md').textContent=isFinite(num($('#m1').value))?f(2*num($('#m1').value)):'–';prog();
+
+/* Pengiriman jawaban melalui FormSubmit agar dapat berjalan di GitHub Pages */
+const EMAIL_GURU = 'intanulvarhmah@gmail.com';
+const sendBtn = $('#send');
+const statusEl = $('#sst');
+
+function collectAnswers(){
+  const answers = [];
+  $('#p1').querySelectorAll('input,select,textarea').forEach(e => {
+    if(e.type === 'range') return;
+    let value;
+    if(e.type === 'checkbox' || e.type === 'radio'){
+      if(!e.checked) return;
+      value = '✔';
+    } else {
+      value = (e.value || '').trim();
+    }
+    if(!value || value === 'pilih') return;
+    answers.push({
+      pertanyaan: labelling(e),
+      jawaban: value.slice(0, 1000),
+      pemeriksaan: e.dataset.a ? (e.classList.contains('ok') ? 'Benar' : e.classList.contains('bad') ? 'Perlu diperiksa' : 'Belum diperiksa') : 'Isian'
+    });
+  });
+
+  const logBody = $('#log tbody');
+  if(logBody && logBody.rows.length){
+    answers.push({
+      pertanyaan: 'Tabel pengamatan (r, t, keliling alas, luas permukaan, volume)',
+      jawaban: [...logBody.rows].map(row => [...row.cells].map(cell => cell.textContent).join(' / ')).join('\n'),
+      pemeriksaan: 'Hasil eksplorasi'
+    });
+  }
+  return answers;
+}
+
+function labelling(element){
+  const row = element.closest('tr');
+  if(row && row.cells[0] && !row.cells[0].contains(element)){
+    return row.cells[0].textContent.trim().slice(0,100);
+  }
+  const parent = element.closest('p,label,section');
+  if(parent) return parent.textContent.trim().replace(/\s+/g,' ').slice(0,140);
+  return element.id || 'Jawaban';
+}
+
+sendBtn.addEventListener('click', async () => {
+  const nama = $('#ang').value.trim();
+  const kelompok = $('#kel').value.trim();
+
+  if(!nama){
+    statusEl.className = 'fb no';
+    statusEl.textContent = 'Isi nama lengkap kamu terlebih dahulu.';
+    $('#ang').focus();
+    return;
+  }
+
+  const answers = collectAnswers();
+  if(!answers.length){
+    statusEl.className = 'fb no';
+    statusEl.textContent = 'Belum ada jawaban yang dapat dikirim. Isi LKPD terlebih dahulu.';
+    return;
+  }
+
+  const progress = parseInt($('#pb').style.width, 10) || 0;
+  const total = $$('#p1 [data-a]').length;
+  const correct = $$('#p1 [data-a].ok').length;
+
+  const payload = {
+    _subject: `Pengumpulan LKPD 1 Konsep Tabung - ${nama}`,
+    _template: 'table',
+    nama_siswa: nama,
+    kelompok: kelompok || '-',
+    progres_pengerjaan: `${progress}%`,
+    jawaban_benar_otomatis: `${correct} dari ${total}`,
+    waktu_pengiriman: new Date().toLocaleString('id-ID'),
+    seluruh_jawaban: answers.map((item, index) =>
+      `${index + 1}. ${item.pertanyaan}\nJawaban: ${item.jawaban}\nStatus: ${item.pemeriksaan}`
+    ).join('\n\n')
+  };
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Mengirim...';
+  statusEl.className = 'fb';
+  statusEl.textContent = 'Sedang mengirim jawaban ke guru. Mohon tunggu.';
+
+  try{
+    const response = await fetch(`https://formsubmit.co/ajax/${EMAIL_GURU}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+
+    if(!response.ok || result.success === 'false' || result.success === false){
+      throw new Error(result.message || 'Pengiriman belum berhasil.');
+    }
+
+    statusEl.className = 'fb good';
+    statusEl.textContent = 'Jawaban berhasil dikirim! Terima kasih sudah mengerjakan LKPD.';
+    save();
+  }catch(error){
+    statusEl.className = 'fb no';
+    statusEl.textContent = 'Jawaban belum berhasil dikirim. Periksa koneksi internet atau coba lagi. Jika ini pengiriman pertama, guru perlu mengaktifkan FormSubmit melalui email konfirmasi.';
+  }finally{
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Kirim jawaban ke guru';
+  }
+});
+
+</script></body></html>
